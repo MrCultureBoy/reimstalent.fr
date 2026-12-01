@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Reims Talent · Le média qui révèle les talents de Reims</title>
-  <meta name="description" content="Musiciens, comédiens, danseurs, sportifs, créateurs : Reims Talent raconte les talents de Reims en portraits vidéo courts et sincères, en français et en anglais.">
+  <meta name="description" content="Musiciens, danseurs, comédiens, poètes, artisans : Reims Talent raconte 11 talents de Reims en portraits vidéo courts et sincères, sous-titrés en français et en anglais.">
   <meta name="theme-color" content="#F5F1E8">
   <link rel="canonical" href="https://reimstalent.fr/">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -26,7 +26,7 @@
   <link rel="preload" href="/assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{var t=localStorage.getItem("rt-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
-  <link rel="stylesheet" href="/assets/css/site.css?v=3.2">
+  <link rel="stylesheet" href="/assets/css/site.css?v=5.0">
 
   <script type="application/ld+json">
   {
@@ -58,7 +58,7 @@
         <span>Reims Talent</span>
       </a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="#portraits" data-lien>Portraits</a>
+        <a href="#portraits" data-lien>Les talents</a>
         <a href="#projet" data-lien>Le projet</a>
         <a href="#participer" data-lien>Participer</a>
         <a href="#questions" data-lien>Questions</a>
@@ -66,6 +66,10 @@
         <a class="bouton bouton--plein nav__appel" href="#participer">Proposer un talent</a>
       </nav>
       <div class="entete__outils">
+        <button class="recherche" type="button" data-palette-ouvrir aria-label="Chercher un talent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+          <span class="recherche__texte">Chercher</span><kbd class="recherche__touche" data-touche>⌘K</kbd>
+        </button>
         <button class="theme" type="button" aria-label="Changer de mode : jour ou nuit" data-theme-bouton>
           <svg class="theme__jour" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
           <svg class="theme__nuit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
@@ -81,145 +85,253 @@
 
     <!-- Accueil -->
     <section class="accueil" id="haut" aria-labelledby="titre-accueil">
-      <div class="cadre">
+      <div class="cadre accueil__grille">
         <div class="accueil__tete">
           <p class="etiquette apparition">Reims Talent · le média</p>
           <h1 id="titre-accueil" class="accueil__titre apparition">Révéler les talents <em>de&nbsp;Reims</em></h1>
-          <p class="accueil__chapo apparition">Musiciens, comédiens, danseurs, sportifs, créateurs&nbsp;: nous partons à leur rencontre et racontons leur histoire en vidéo. Des portraits courts et sincères, en français et en anglais.</p>
+          <p class="accueil__chapo apparition">Musiciens, danseurs, comédiens, poètes, artisans&nbsp;: nous partons à leur rencontre et racontons leur histoire en vidéo. Des portraits courts et sincères, en français et en anglais.</p>
           <div class="actions apparition">
-            <a class="bouton bouton--plein" href="#portraits">Voir les portraits</a>
+            <a class="bouton bouton--plein" href="#portraits">Découvrir les talents</a>
             <a class="lien" href="#participer">Proposer un talent <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-
-        <figure class="accueil__film apparition">
-          <video data-accueil muted playsinline loop preload="metadata"
-                 poster="/assets/img/accueil.jpg"
-                 data-src-large="/assets/video/accueil.mp4"
-                 data-src-mobile="/assets/video/accueil-mobile.mp4"
-                 data-poster-mobile="/assets/img/accueil-mobile.jpg"
-                 aria-label="Extraits des portraits Reims Talent"></video>
-          <figcaption>
+          <dl class="chiffres apparition">
+            <div><dt>Talents filmés</dt><dd data-compte="11">11</dd></div>
+            <div><dt>Films à voir</dt><dd data-compte="17">17</dd></div>
+            <div><dt>Sous-titres</dt><dd>FR · EN</dd></div>
+          </dl>
+          <div class="accueil__son apparition">
             <button class="son" type="button" aria-pressed="false" data-son>
               <span class="son__barres" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
               <span data-son-libelle>Écouter la guitare de Philippe</span>
             </button>
             <audio data-son-piste preload="none" loop src="/assets/audio/philippe-guitare.m4a"></audio>
-            <ul class="faits" aria-label="En bref">
-              <li>6 talents</li>
-              <li>Sous-titrés FR · EN</li>
-              <li>Tournés à Reims</li>
-            </ul>
-          </figcaption>
-        </figure>
+          </div>
+        </div>
+        <div class="mur apparition" aria-label="Extraits des portraits Reims Talent" data-mur-cadre>
+          <div class="mur__colonne mur__colonne--haut"><div class="mur__piste"><button class="mur__vignette" type="button" data-ouvrir="coman" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/coman.jpg" data-mur><source src="/assets/video/coman.mp4" type="video/mp4"></video><span>Coman</span></button><button class="mur__vignette" type="button" data-ouvrir="abdou" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/abdou.jpg" data-mur><source src="/assets/video/abdou.mp4" type="video/mp4"></video><span>Abdou</span></button><button class="mur__vignette" type="button" data-ouvrir="william" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/william.jpg" data-mur><source src="/assets/video/william.mp4" type="video/mp4"></video><span>William</span></button><button class="mur__vignette" type="button" data-ouvrir="dorian" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/dorian.jpg" data-mur><source src="/assets/video/dorian.mp4" type="video/mp4"></video><span>Dorian</span></button><button class="mur__vignette" type="button" data-ouvrir="coman" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/coman.jpg" data-mur><source src="/assets/video/coman.mp4" type="video/mp4"></video><span>Coman</span></button><button class="mur__vignette" type="button" data-ouvrir="abdou" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/abdou.jpg" data-mur><source src="/assets/video/abdou.mp4" type="video/mp4"></video><span>Abdou</span></button><button class="mur__vignette" type="button" data-ouvrir="william" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/william.jpg" data-mur><source src="/assets/video/william.mp4" type="video/mp4"></video><span>William</span></button><button class="mur__vignette" type="button" data-ouvrir="dorian" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/dorian.jpg" data-mur><source src="/assets/video/dorian.mp4" type="video/mp4"></video><span>Dorian</span></button></div></div><div class="mur__colonne mur__colonne--bas"><div class="mur__piste"><button class="mur__vignette" type="button" data-ouvrir="kirwan" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/kirwan.jpg" data-mur><source src="/assets/video/kirwan.mp4" type="video/mp4"></video><span>Kirwan</span></button><button class="mur__vignette" type="button" data-ouvrir="wendy" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/wendy.jpg" data-mur><source src="/assets/video/wendy.mp4" type="video/mp4"></video><span>Wendy</span></button><button class="mur__vignette" type="button" data-ouvrir="will" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/will.jpg" data-mur><source src="/assets/video/will.mp4" type="video/mp4"></video><span>Will</span></button><button class="mur__vignette" type="button" data-ouvrir="dan" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/dan.jpg" data-mur><source src="/assets/video/dan.mp4" type="video/mp4"></video><span>Dan</span></button><button class="mur__vignette" type="button" data-ouvrir="kirwan" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/kirwan.jpg" data-mur><source src="/assets/video/kirwan.mp4" type="video/mp4"></video><span>Kirwan</span></button><button class="mur__vignette" type="button" data-ouvrir="wendy" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/wendy.jpg" data-mur><source src="/assets/video/wendy.mp4" type="video/mp4"></video><span>Wendy</span></button><button class="mur__vignette" type="button" data-ouvrir="will" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/will.jpg" data-mur><source src="/assets/video/will.mp4" type="video/mp4"></video><span>Will</span></button><button class="mur__vignette" type="button" data-ouvrir="dan" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/dan.jpg" data-mur><source src="/assets/video/dan.mp4" type="video/mp4"></video><span>Dan</span></button></div></div><div class="mur__colonne mur__colonne--haut"><div class="mur__piste"><button class="mur__vignette" type="button" data-ouvrir="youssef" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/youssef.jpg" data-mur><source src="/assets/video/youssef.mp4" type="video/mp4"></video><span>Youssef</span></button><button class="mur__vignette" type="button" data-ouvrir="daniel" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/daniel.jpg" data-mur><source src="/assets/video/daniel.mp4" type="video/mp4"></video><span>Daniel</span></button><button class="mur__vignette" type="button" data-ouvrir="philippe" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/philippe.jpg" data-mur><source src="/assets/video/philippe.mp4" type="video/mp4"></video><span>Philippe</span></button><button class="mur__vignette" type="button" data-ouvrir="youssef" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/youssef.jpg" data-mur><source src="/assets/video/youssef.mp4" type="video/mp4"></video><span>Youssef</span></button><button class="mur__vignette" type="button" data-ouvrir="daniel" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/daniel.jpg" data-mur><source src="/assets/video/daniel.mp4" type="video/mp4"></video><span>Daniel</span></button><button class="mur__vignette" type="button" data-ouvrir="philippe" tabindex="-1" aria-hidden="true"><video muted playsinline loop preload="none" poster="/assets/img/philippe.jpg" data-mur><source src="/assets/video/philippe.mp4" type="video/mp4"></video><span>Philippe</span></button></div></div>
+        </div>
       </div>
     </section>
 
-    <!-- Portraits -->
-    <section class="section" id="portraits" aria-labelledby="titre-portraits">
+    <!-- Les talents -->
+    <section class="section section--filet" id="portraits" aria-labelledby="titre-portraits">
       <div class="cadre">
-        <header class="tete apparition">
-          <p class="etiquette">Les portraits</p>
-          <h2 id="titre-portraits" class="titre">Six talents, <em>six histoires</em></h2>
-          <p class="chapo">Chaque film met en lumière une personne, sa passion et son parcours. Survolez une carte pour voir un extrait, cliquez pour le film en entier.</p>
+        <header class="tete tete--ligne apparition">
+          <div>
+            <p class="etiquette">Les talents</p>
+            <h2 id="titre-portraits" class="titre">11 talents, <em>autant d'histoires</em></h2>
+          </div>
+          <p class="chapo">Chaque carte joue un extrait. Ouvrez une fiche pour retrouver tous les films du talent.</p>
         </header>
 
+        <div class="filtres apparition" role="toolbar" aria-label="Filtrer les talents par discipline" data-filtres>
+          <button class="filtre" type="button" data-filtre="tous" aria-pressed="true">Tous <span>11</span></button><button class="filtre" type="button" data-filtre="musique" aria-pressed="false">Musique <span>4</span></button><button class="filtre" type="button" data-filtre="danse" aria-pressed="false">Danse <span>2</span></button><button class="filtre" type="button" data-filtre="scene" aria-pressed="false">Scène <span>1</span></button><button class="filtre" type="button" data-filtre="mots" aria-pressed="false">Mots <span>1</span></button><button class="filtre" type="button" data-filtre="artisanat" aria-pressed="false">Artisanat <span>1</span></button><button class="filtre" type="button" data-filtre="parcours" aria-pressed="false">Parcours <span>2</span></button>
+        </div>
+
         <div class="portraits" data-portraits>
-          <article class="carte apparition">
-            <a class="carte__media" href="https://www.youtube.com/shorts/BYfRUF6-oyg" target="_blank" rel="noopener" aria-label="Voir les films de Dorian">
-              <video muted playsinline loop preload="none" poster="/assets/img/dorian.jpg" data-carte>
-                <source src="/assets/video/dorian.mp4" type="video/mp4">
+          <article class="carte apparition" id="talent-coman" data-talent="coman" data-categorie="danse" style="--i:0">
+            <button class="carte__media" type="button" data-ouvrir="coman" aria-label="Ouvrir la fiche de Coman">
+              <video muted playsinline loop preload="none" poster="/assets/img/coman.jpg" data-carte>
+                <source src="/assets/video/coman.mp4" type="video/mp4">
               </video>
               <span class="pastille">Nouveau</span>
-            </a>
-            <div class="carte__texte">
-              <p class="carte__discipline">Modèle Élégance · Série en 5 épisodes</p>
-              <h3 class="carte__nom">Dorian</h3>
-              <p class="carte__citation">« Modèle Élégance, ça se vit, et ça ne se raconte pas. »</p>
-              <p class="carte__resume">Professeur d'économie et de marketing, il préside Modèle Élégance Champagne-Ardenne. De son premier concours en Haute-Marne aux délégués de toute la France.</p>
-              <a class="lien" href="https://www.youtube.com/shorts/BYfRUF6-oyg" target="_blank" rel="noopener">Voir les films <span aria-hidden="true">↗</span></a>
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">Coman</span>
+                <span class="carte__discipline">Danse · Chant</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« L&#x27;énergie est passée, la synergie s&#x27;est créée. »</p>
+              <p class="carte__resume">Danseur et chanteur à Reims : il a commencé par le rap en 2007, puis la danse l&#x27;a rattrapé, avec les potes du quartier.</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/DgaYWQoI6E7/" target="_blank" rel="noopener" data-reseau="Instagram">Du rap à la danse</a></li><li><a href="https://www.facebook.com/reel/29371195669238637/" target="_blank" rel="noopener" data-reseau="Facebook">Du rap à la danse</a></li></ul>
             </div>
           </article>
-
-          <article class="carte apparition">
-            <a class="carte__media" href="https://www.youtube.com/shorts/jqiysAtIw2w" target="_blank" rel="noopener" aria-label="Voir les films de Philippe">
-              <video muted playsinline loop preload="none" poster="/assets/img/philippe.jpg" data-carte>
-                <source src="/assets/video/philippe.mp4" type="video/mp4">
+          <article class="carte apparition" id="talent-kirwan" data-talent="kirwan" data-categorie="artisanat" style="--i:1">
+            <button class="carte__media" type="button" data-ouvrir="kirwan" aria-label="Ouvrir la fiche de Kirwan">
+              <video muted playsinline loop preload="none" poster="/assets/img/kirwan.jpg" data-carte>
+                <source src="/assets/video/kirwan.mp4" type="video/mp4">
               </video>
               <span class="pastille">Nouveau</span>
-            </a>
-            <div class="carte__texte">
-              <p class="carte__discipline">Guitare · Composition · Série en 15 épisodes</p>
-              <h3 class="carte__nom">Philippe</h3>
-              <p class="carte__citation">« La musique, c'est quand même quelque part un partage. »</p>
-              <p class="carte__resume">Guitariste à Reims, son talent, c'est de composer. La musique comme partage, et un peu de reconnaissance pour ses morceaux.</p>
-              <a class="lien" href="https://www.youtube.com/shorts/jqiysAtIw2w" target="_blank" rel="noopener">Voir les films <span aria-hidden="true">↗</span></a>
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">Kirwan</span>
+                <span class="carte__discipline">Artisanat · Enceintes</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« Les enceintes sont réussies si elles peuvent être assises à côté d&#x27;un instrument de musique. »</p>
+              <p class="carte__resume">Architecte de métier, il fabrique ses enceintes comme on fabrique un instrument : onze ans de conservatoire, une école d&#x27;architecture, et un son qu&#x27;il ne trouvait pas sur le marché.</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/DgVQuckNgGU/" target="_blank" rel="noopener" data-reseau="Instagram">L&#x27;enceinte, un instrument</a></li><li><a href="https://www.facebook.com/reel/2074135636624053/" target="_blank" rel="noopener" data-reseau="Facebook">L&#x27;enceinte, un instrument</a></li></ul>
             </div>
           </article>
-
-          <article class="carte apparition">
-            <a class="carte__media" href="https://www.instagram.com/reel/DerkuVaj47A/" target="_blank" rel="noopener" aria-label="Voir le film de Will">
-              <video muted playsinline loop preload="none" poster="/assets/img/will.jpg" data-carte>
-                <source src="/assets/video/will.mp4" type="video/mp4">
+          <article class="carte apparition" id="talent-youssef" data-talent="youssef" data-categorie="mots" style="--i:2">
+            <button class="carte__media" type="button" data-ouvrir="youssef" aria-label="Ouvrir la fiche de Youssef">
+              <video muted playsinline loop preload="none" poster="/assets/img/youssef.jpg" data-carte>
+                <source src="/assets/video/youssef.mp4" type="video/mp4">
               </video>
-            </a>
-            <div class="carte__texte">
-              <p class="carte__discipline">Guitare · Voix</p>
-              <h3 class="carte__nom">Will</h3>
-              <p class="carte__citation">« Devant la cathédrale. »</p>
-              <p class="carte__resume">Venu du Honduras, Will reprend «&nbsp;La vida en un beso&nbsp;» face au parvis de la cathédrale, puis lève sa guitare au ciel.</p>
-              <a class="lien" href="https://www.instagram.com/reel/DerkuVaj47A/" target="_blank" rel="noopener">Voir le film <span aria-hidden="true">↗</span></a>
+              
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">Youssef</span>
+                <span class="carte__discipline">Poésie</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« J&#x27;aime dire qu&#x27;il n&#x27;y a que la nature qui ne fait pas semblant, qui ne ment pas. »</p>
+              <p class="carte__resume">Ses poèmes naissent de la vie, des relations humaines et surtout de la nature. Derrière les rimes, il y a des leçons : pour lui, c&#x27;est la magie des mots.</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/DgPp1UWhXks/" target="_blank" rel="noopener" data-reseau="Instagram">La magie des mots</a></li><li><a href="https://www.facebook.com/reel/2403947140376593/" target="_blank" rel="noopener" data-reseau="Facebook">La magie des mots</a></li></ul>
             </div>
           </article>
-
-          <article class="carte apparition">
-            <a class="carte__media" href="https://www.instagram.com/reel/DfP4QHQmBKb/" target="_blank" rel="noopener" aria-label="Voir le film de Dan">
-              <video muted playsinline loop preload="none" poster="/assets/img/dan.jpg" data-carte>
-                <source src="/assets/video/dan.mp4" type="video/mp4">
+          <article class="carte apparition" id="talent-abdou" data-talent="abdou" data-categorie="danse" style="--i:3">
+            <button class="carte__media" type="button" data-ouvrir="abdou" aria-label="Ouvrir la fiche de Abdou">
+              <video muted playsinline loop preload="none" poster="/assets/img/abdou.jpg" data-carte>
+                <source src="/assets/video/abdou.mp4" type="video/mp4">
               </video>
-            </a>
-            <div class="carte__texte">
-              <p class="carte__discipline">Guitare</p>
-              <h3 class="carte__nom">Dan</h3>
-              <p class="carte__citation">« Au parc. »</p>
-              <p class="carte__resume">Dan, sa guitare, un parc de Reims en fin d'été&nbsp;: une session acoustique, en une prise.</p>
-              <a class="lien" href="https://www.instagram.com/reel/DfP4QHQmBKb/" target="_blank" rel="noopener">Voir le film <span aria-hidden="true">↗</span></a>
+              
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">Abdou</span>
+                <span class="carte__discipline">Danse</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« Dans le hall. »</p>
+              <p class="carte__resume">Un hall de béton vide, une enceinte posée au sol : Abdou danse.</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/DgK-VFEBvTL/" target="_blank" rel="noopener" data-reseau="Instagram">Dans le hall</a></li><li><a href="https://www.facebook.com/reel/3033893810294967/" target="_blank" rel="noopener" data-reseau="Facebook">Dans le hall</a></li></ul>
             </div>
           </article>
-
-          <article class="carte apparition">
-            <a class="carte__media" href="https://www.linkedin.com/feed/update/urn:li:activity:7521697595224854529/" target="_blank" rel="noopener" aria-label="Voir le film de William">
-              <video muted playsinline loop preload="none" poster="/assets/img/william.jpg" data-carte>
-                <source src="/assets/video/william.mp4" type="video/mp4">
+          <article class="carte apparition" id="talent-wendy" data-talent="wendy" data-categorie="musique" style="--i:4">
+            <button class="carte__media" type="button" data-ouvrir="wendy" aria-label="Ouvrir la fiche de Wendy">
+              <video muted playsinline loop preload="none" poster="/assets/img/wendy.jpg" data-carte>
+                <source src="/assets/video/wendy.mp4" type="video/mp4">
               </video>
-            </a>
-            <div class="carte__texte">
-              <p class="carte__discipline">Théâtre</p>
-              <h3 class="carte__nom">William</h3>
-              <p class="carte__citation">« J'ai un rêve&nbsp;: être artiste. »</p>
-              <p class="carte__resume">Six ans de théâtre, l'art dramatique au conservatoire, et un objectif&nbsp;: le Conservatoire national supérieur de Paris.</p>
-              <a class="lien" href="https://www.linkedin.com/feed/update/urn:li:activity:7521697595224854529/" target="_blank" rel="noopener">Voir le film <span aria-hidden="true">↗</span></a>
+              
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">Wendy</span>
+                <span class="carte__discipline">Chant</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« De la répétition au concert. »</p>
+              <p class="carte__resume">Le même refrain, deux fois : l&#x27;après-midi en répétition sous les lumières de couleur, puis le soir devant le public.</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/DgIN8eigMOE/" target="_blank" rel="noopener" data-reseau="Instagram">De la répétition au concert</a></li><li><a href="https://www.facebook.com/reel/3218373745034952/" target="_blank" rel="noopener" data-reseau="Facebook">De la répétition au concert</a></li></ul>
             </div>
           </article>
-
-          <article class="carte apparition">
-            <a class="carte__media" href="https://www.linkedin.com/feed/update/urn:li:activity:7521694579008389120/" target="_blank" rel="noopener" aria-label="Voir le film de Daniel">
+          <article class="carte apparition" id="talent-daniel" data-talent="daniel" data-categorie="parcours" style="--i:5">
+            <button class="carte__media" type="button" data-ouvrir="daniel" aria-label="Ouvrir la fiche de Daniel">
               <video muted playsinline loop preload="none" poster="/assets/img/daniel.jpg" data-carte>
                 <source src="/assets/video/daniel.mp4" type="video/mp4">
               </video>
-            </a>
-            <div class="carte__texte">
-              <p class="carte__discipline">Marche · Santé mentale</p>
-              <h3 class="carte__nom">Daniel</h3>
-              <p class="carte__citation">« Je marche des Pays-Bas jusqu'en Espagne. »</p>
-              <p class="carte__resume">2&nbsp;560&nbsp;km à pied pour que chacun ose parler de ce qu'il traverse. De passage à Reims, il raconte son histoire.</p>
-              <a class="lien" href="https://www.linkedin.com/feed/update/urn:li:activity:7521694579008389120/" target="_blank" rel="noopener">Voir le film <span aria-hidden="true">↗</span></a>
+              
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">Daniel</span>
+                <span class="carte__discipline">Marche · Santé mentale</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« Je n&#x27;ai pas peur de qui je suis, je suis sûr de moi. »</p>
+              <p class="carte__resume">2 560 km à pied, des Pays-Bas jusqu&#x27;en Espagne, pour que chacun ose parler de ce qu&#x27;il traverse. De passage à Reims, il raconte son histoire.</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/Dfz_smDDdO2/" target="_blank" rel="noopener" data-reseau="Instagram">Imparfait, et alors ?</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7521694579008389120/" target="_blank" rel="noopener" data-reseau="LinkedIn">Je marche des Pays-Bas jusqu&#x27;en Espagne</a></li></ul>
+            </div>
+          </article>
+          <article class="carte apparition" id="talent-william" data-talent="william" data-categorie="scene" style="--i:6">
+            <button class="carte__media" type="button" data-ouvrir="william" aria-label="Ouvrir la fiche de William">
+              <video muted playsinline loop preload="none" poster="/assets/img/william.jpg" data-carte>
+                <source src="/assets/video/william.mp4" type="video/mp4">
+              </video>
+              
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">William</span>
+                <span class="carte__discipline">Théâtre</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« Bon appétit, messieurs ! »</p>
+              <p class="carte__resume">Six ans de théâtre, l&#x27;art dramatique au conservatoire, et un rêve : être artiste. Il interprète la tirade de Ruy Blas.</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/DfxfbNqjrEL/" target="_blank" rel="noopener" data-reseau="Instagram">Ruy Blas</a></li><li><a href="https://www.linkedin.com/feed/update/urn:li:activity:7521697595224854529/" target="_blank" rel="noopener" data-reseau="LinkedIn">J&#x27;ai un rêve : être artiste</a></li></ul>
+            </div>
+          </article>
+          <article class="carte apparition" id="talent-will" data-talent="will" data-categorie="musique" style="--i:7">
+            <button class="carte__media" type="button" data-ouvrir="will" aria-label="Ouvrir la fiche de Will">
+              <video muted playsinline loop preload="none" poster="/assets/img/will.jpg" data-carte>
+                <source src="/assets/video/will.mp4" type="video/mp4">
+              </video>
+              
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">Will</span>
+                <span class="carte__discipline">Guitare · Voix</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« Comment s&#x27;appelle cette chanson ? »</p>
+              <p class="carte__resume">Venu du Honduras, Will reprend « La vida en un beso » face au parvis de la cathédrale, puis « Suavemente ».</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/DerkuVaj47A/" target="_blank" rel="noopener" data-reseau="Instagram">Devant la cathédrale</a></li><li><a href="https://www.instagram.com/reel/Df5E1okiKsF/" target="_blank" rel="noopener" data-reseau="Instagram">Suavemente</a></li></ul>
+            </div>
+          </article>
+          <article class="carte apparition" id="talent-philippe" data-talent="philippe" data-categorie="musique" style="--i:8">
+            <button class="carte__media" type="button" data-ouvrir="philippe" aria-label="Ouvrir la fiche de Philippe">
+              <video muted playsinline loop preload="none" poster="/assets/img/philippe.jpg" data-carte>
+                <source src="/assets/video/philippe.mp4" type="video/mp4">
+              </video>
+              
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">Philippe</span>
+                <span class="carte__discipline">Guitare · Composition</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« La musique, c&#x27;est quand même quelque part un partage. »</p>
+              <p class="carte__resume">Guitariste à Reims, son talent, c&#x27;est de composer. La musique comme partage, et un peu de reconnaissance pour ses morceaux.</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/DfklutCHGjy/" target="_blank" rel="noopener" data-reseau="Instagram">Son talent, composer</a></li><li><a href="https://www.instagram.com/reel/DfsRg4RgIBi/" target="_blank" rel="noopener" data-reseau="Instagram">Quand nos âmes se rejoignent</a></li><li><a href="https://www.instagram.com/reel/Dfuw7VRDCGv/" target="_blank" rel="noopener" data-reseau="Instagram">Je t&#x27;attendais</a></li></ul>
+            </div>
+          </article>
+          <article class="carte apparition" id="talent-dorian" data-talent="dorian" data-categorie="parcours" style="--i:9">
+            <button class="carte__media" type="button" data-ouvrir="dorian" aria-label="Ouvrir la fiche de Dorian">
+              <video muted playsinline loop preload="none" poster="/assets/img/dorian.jpg" data-carte>
+                <source src="/assets/video/dorian.mp4" type="video/mp4">
+              </video>
+              
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">Dorian</span>
+                <span class="carte__discipline">Modèle Élégance</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« Modèle Élégance, ça se vit, et ça ne se raconte pas. »</p>
+              <p class="carte__resume">Professeur d&#x27;économie et de marketing, il préside Modèle Élégance Champagne-Ardenne. De son premier concours en Haute-Marne aux délégués de toute la France.</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/Dfft-2YiNBN/" target="_blank" rel="noopener" data-reseau="Instagram">Le prof et le concours</a></li><li><a href="https://www.instagram.com/reel/DfpBYoeD4jj/" target="_blank" rel="noopener" data-reseau="Instagram">De la Haute-Marne à la France</a></li></ul>
+            </div>
+          </article>
+          <article class="carte apparition" id="talent-dan" data-talent="dan" data-categorie="musique" style="--i:10">
+            <button class="carte__media" type="button" data-ouvrir="dan" aria-label="Ouvrir la fiche de Dan">
+              <video muted playsinline loop preload="none" poster="/assets/img/dan.jpg" data-carte>
+                <source src="/assets/video/dan.mp4" type="video/mp4">
+              </video>
+              
+              <span class="carte__voile" aria-hidden="true"></span>
+              <span class="carte__bas">
+                <span class="carte__nom">Dan</span>
+                <span class="carte__discipline">Guitare</span>
+              </span>
+            </button>
+            <div class="carte__fiche" hidden>
+              <p class="carte__citation">« Au parc. »</p>
+              <p class="carte__resume">Dan, sa guitare, un parc de Reims en fin d&#x27;été : une session acoustique, en une prise.</p>
+              <ul class="carte__films"><li><a href="https://www.instagram.com/reel/DfP4QHQmBKb/" target="_blank" rel="noopener" data-reseau="Instagram">Au parc</a></li></ul>
             </div>
           </article>
         </div>
+        <p class="vide" data-vide hidden>Aucun talent dans cette discipline pour l'instant. <a href="#participer">Proposez-en un&nbsp;→</a></p>
 
         <div class="suite apparition">
-          <p>De nouveaux films sortent régulièrement. Suivez-les là où vous êtes&nbsp;:</p>
+          <p>De nouveaux films sortent chaque semaine. Suivez-les là où vous êtes&nbsp;:</p>
           <ul class="reseaux">
             <li><a href="https://www.instagram.com/reims_talent/" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="https://www.tiktok.com/@reims.talent" target="_blank" rel="noopener">TikTok</a></li>
@@ -241,11 +353,11 @@
           <p class="projet__texte apparition">On ne parle pas d'actualité, on parle de personnes&nbsp;: leur parcours, leurs coulisses, leurs doutes, leurs déclics. Toujours ancrés dans la ville. Ce qui compte, ce n'est pas l'âge ni le statut, mais le parcours, l'énergie et l'impact local.</p>
         </div>
 
-        <ol class="piliers">
-          <li class="apparition"><span class="piliers__num">01</span><h3>Humain</h3><p>Des histoires vraies, avec leurs forces et leurs doutes. Pas de mise en scène&nbsp;: la personne, sa voix, son talent.</p></li>
-          <li class="apparition"><span class="piliers__num">02</span><h3>Local</h3><p>Reims n'est pas un décor, c'est notre point de départ. Ses parcs, ses rues, sa cathédrale&nbsp;: chaque film est tourné ici.</p></li>
-          <li class="apparition"><span class="piliers__num">03</span><h3>Bilingue</h3><p>Chaque portrait est sous-titré en français et en anglais, pour que les talents de Reims se voient plus loin que Reims.</p></li>
-        </ol>
+        <ul class="piliers">
+          <li class="apparition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><h3>Humain</h3><p>Des histoires vraies, avec leurs forces et leurs doutes. Pas de mise en scène&nbsp;: la personne, sa voix, son talent.</p></li>
+          <li class="apparition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><h3>Local</h3><p>Reims n'est pas un décor, c'est notre point de départ. Ses parcs, ses rues, sa cathédrale&nbsp;: chaque film est tourné ici.</p></li>
+          <li class="apparition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M7.5 13.5h4M7.5 10.5h9M13.5 13.5h3"/></svg><h3>Bilingue</h3><p>Chaque portrait est sous-titré en français et en anglais, pour que les talents de Reims se voient plus loin que Reims.</p></li>
+        </ul>
 
         <div class="rubriques apparition">
           <h3 class="rubriques__titre">Cinq rubriques</h3>
@@ -520,7 +632,7 @@
       </div>
       <nav class="pied__liens" aria-label="Plan du site">
         <p class="pied__titre">Le site</p>
-        <a href="#portraits">Portraits</a>
+        <a href="#portraits">Les talents</a>
         <a href="#projet">Le projet</a>
         <a href="#participer">Proposer un talent</a>
         <a href="#questions">Questions</a>
@@ -545,6 +657,40 @@
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=3.2" defer></script>
+  <!-- Fiche d'un talent -->
+  <dialog class="fiche" data-fiche aria-labelledby="fiche-nom">
+    <div class="fiche__cadre">
+      <div class="fiche__media"><video muted playsinline loop preload="none" data-fiche-video></video></div>
+      <div class="fiche__texte">
+        <p class="fiche__discipline" data-fiche-discipline></p>
+        <h2 class="fiche__nom" id="fiche-nom" data-fiche-nom></h2>
+        <p class="fiche__citation" data-fiche-citation></p>
+        <p class="fiche__resume" data-fiche-resume></p>
+        <p class="fiche__soustitre">Ses films</p>
+        <ul class="fiche__films" data-fiche-films></ul>
+        <div class="fiche__nav">
+          <button class="fiche__fleche" type="button" data-fiche-precedent aria-label="Talent précédent">←</button>
+          <span class="fiche__position" data-fiche-position></span>
+          <button class="fiche__fleche" type="button" data-fiche-suivant aria-label="Talent suivant">→</button>
+        </div>
+      </div>
+      <button class="fiche__fermer" type="button" data-fiche-fermer aria-label="Fermer la fiche">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Recherche (⌘K) -->
+  <dialog class="palette" data-palette aria-label="Chercher un talent ou une rubrique">
+    <div class="palette__champ">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <input type="search" placeholder="Un prénom, une discipline : danse, guitare, poésie…" aria-label="Chercher" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-liste" data-palette-champ>
+      <kbd>Échap</kbd>
+    </div>
+    <ul class="palette__liste" id="palette-liste" role="listbox" data-palette-liste><li role="option" id="p-coman" data-cible="talent:coman" data-mots="coman danse · chant danse"><img src="/assets/img/coman.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>Coman</strong><small>Danse · Chant</small></span><kbd>Fiche</kbd></li><li role="option" id="p-kirwan" data-cible="talent:kirwan" data-mots="kirwan artisanat · enceintes artisanat"><img src="/assets/img/kirwan.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>Kirwan</strong><small>Artisanat · Enceintes</small></span><kbd>Fiche</kbd></li><li role="option" id="p-youssef" data-cible="talent:youssef" data-mots="youssef poésie mots"><img src="/assets/img/youssef.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>Youssef</strong><small>Poésie</small></span><kbd>Fiche</kbd></li><li role="option" id="p-abdou" data-cible="talent:abdou" data-mots="abdou danse danse"><img src="/assets/img/abdou.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>Abdou</strong><small>Danse</small></span><kbd>Fiche</kbd></li><li role="option" id="p-wendy" data-cible="talent:wendy" data-mots="wendy chant musique"><img src="/assets/img/wendy.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>Wendy</strong><small>Chant</small></span><kbd>Fiche</kbd></li><li role="option" id="p-daniel" data-cible="talent:daniel" data-mots="daniel marche · santé mentale parcours"><img src="/assets/img/daniel.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>Daniel</strong><small>Marche · Santé mentale</small></span><kbd>Fiche</kbd></li><li role="option" id="p-william" data-cible="talent:william" data-mots="william théâtre scène"><img src="/assets/img/william.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>William</strong><small>Théâtre</small></span><kbd>Fiche</kbd></li><li role="option" id="p-will" data-cible="talent:will" data-mots="will guitare · voix musique"><img src="/assets/img/will.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>Will</strong><small>Guitare · Voix</small></span><kbd>Fiche</kbd></li><li role="option" id="p-philippe" data-cible="talent:philippe" data-mots="philippe guitare · composition musique"><img src="/assets/img/philippe.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>Philippe</strong><small>Guitare · Composition</small></span><kbd>Fiche</kbd></li><li role="option" id="p-dorian" data-cible="talent:dorian" data-mots="dorian modèle élégance parcours"><img src="/assets/img/dorian.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>Dorian</strong><small>Modèle Élégance</small></span><kbd>Fiche</kbd></li><li role="option" id="p-dan" data-cible="talent:dan" data-mots="dan guitare musique"><img src="/assets/img/dan.jpg" alt="" width="36" height="45" loading="lazy"><span><strong>Dan</strong><small>Guitare</small></span><kbd>Fiche</kbd></li><li role="option" id="p-s-participer" data-cible="#participer" data-mots="proposer talent participer candidature"><span class="palette__icone" aria-hidden="true">→</span><span><strong>Proposer un talent</strong><small>Rubrique</small></span><kbd>Aller</kbd></li><li role="option" id="p-s-partenaires" data-cible="#partenaires" data-mots="partenaire soutenir lieu entreprise"><span class="palette__icone" aria-hidden="true">→</span><span><strong>Devenir partenaire</strong><small>Rubrique</small></span><kbd>Aller</kbd></li><li role="option" id="p-s-questions" data-cible="#questions" data-mots="questions faq âge accord tournage"><span class="palette__icone" aria-hidden="true">→</span><span><strong>Questions</strong><small>Rubrique</small></span><kbd>Aller</kbd></li><li role="option" id="p-s-lettre" data-cible="#lettre" data-mots="lettre newsletter inscription mail"><span class="palette__icone" aria-hidden="true">→</span><span><strong>La lettre</strong><small>Rubrique</small></span><kbd>Aller</kbd></li></ul>
+    <p class="palette__vide" data-palette-vide hidden>Aucun résultat. <a href="#participer" data-palette-lien>Proposer ce talent&nbsp;→</a></p>
+  </dialog>
+
+  <script src="/assets/js/site.js?v=5.0" defer></script>
 </body>
 </html>
