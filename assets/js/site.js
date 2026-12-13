@@ -1,4 +1,4 @@
-/* Reims Talent · reimstalent.fr · v5 (01/12/2026), bâtie sur la v3 */
+/* Reims Talent · reimstalent.fr · v6 (13/12/2026), bâtie sur la v5 (01/12/2026) */
 (() => {
   const racine = document.documentElement;
   racine.classList.remove("no-js");
@@ -31,16 +31,6 @@
     });
     nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", fermer));
     document.addEventListener("keydown", (e) => e.key === "Escape" && fermer());
-  }
-
-  // Film d'accueil : paysage ou portrait selon l'écran
-  const accueil = document.querySelector("[data-accueil]");
-  if (accueil) {
-    if (mobile) accueil.poster = accueil.dataset.posterMobile;
-    if (!calme) {
-      accueil.src = mobile ? accueil.dataset.srcMobile : accueil.dataset.srcLarge;
-      accueil.play().catch(() => {});
-    }
   }
 
   if (!("IntersectionObserver" in window)) {
@@ -86,39 +76,6 @@
       }, { threshold: 0.6 });
       extraits.forEach((v) => lecture.observe(v));
     }
-  }
-
-  // Son de l'accueil : jamais automatique, il monte et descend en douceur
-  const son = document.querySelector("[data-son]");
-  const piste = document.querySelector("[data-son-piste]");
-  if (son && piste) {
-    const libelle = son.querySelector("[data-son-libelle]");
-    const texteOff = libelle.textContent;
-    let rampe = null;
-    const glisser = (cible, duree, fin) => {
-      clearInterval(rampe);
-      const depart = piste.volume, t0 = Date.now();
-      rampe = setInterval(() => {
-        const k = Math.min(1, (Date.now() - t0) / duree);
-        piste.volume = depart + (cible - depart) * (1 - Math.cos(k * Math.PI)) / 2;
-        if (k >= 1) { clearInterval(rampe); if (fin) fin(); }
-      }, 30);
-    };
-    const couper = () => {
-      son.setAttribute("aria-pressed", "false");
-      libelle.textContent = texteOff;
-      glisser(0, 700, () => piste.pause());
-    };
-    son.addEventListener("click", () => {
-      if (son.getAttribute("aria-pressed") === "true") return couper();
-      piste.volume = 0;
-      piste.play().then(() => {
-        son.setAttribute("aria-pressed", "true");
-        libelle.textContent = "Couper le son";
-        glisser(0.7, 1400);
-      }).catch(() => {});
-    });
-    document.addEventListener("visibilitychange", () => { if (document.hidden && !piste.paused) couper(); });
   }
 
   // Questions : une seule réponse ouverte à la fois
@@ -278,60 +235,9 @@
     if (vide) vide.hidden = rang > 0;
   }));
 
-  // Fiche d'un talent
-  const fiche = document.querySelector("[data-fiche]");
-  let courant = null;
-  const q = (sel) => fiche.querySelector(sel);
-  const visibles = () => cartes.filter((c) => !c.classList.contains("est-cachee"));
-  const remplir = (carte) => {
-    courant = carte;
-    const nom = carte.querySelector(".carte__nom").textContent;
-    q("[data-fiche-nom]").textContent = nom;
-    q("[data-fiche-discipline]").textContent = carte.querySelector(".carte__discipline").textContent;
-    q("[data-fiche-citation]").textContent = carte.querySelector(".carte__citation").textContent;
-    q("[data-fiche-resume]").textContent = carte.querySelector(".carte__resume").textContent;
-    q("[data-fiche-films]").innerHTML = carte.querySelector(".carte__films").innerHTML;
-    const v = q("[data-fiche-video]"), source = carte.querySelector("source").getAttribute("src");
-    v.poster = carte.querySelector("video").getAttribute("poster");
-    if (v.getAttribute("src") !== source) v.src = source;
-    if (!calme) v.play().catch(() => {});
-    const liste = visibles(), i = liste.indexOf(carte);
-    q("[data-fiche-position]").textContent = (i + 1) + " / " + liste.length;
-    try { history.replaceState(null, "", "#talent-" + carte.dataset.talent); } catch (e) {}
-  };
-  const ouvrir = (id) => {
-    const carte = cartes.find((c) => c.dataset.talent === id);
-    if (!carte || !fiche) return;
-    remplir(carte);
-    if (!fiche.open) fiche.showModal();
-  };
-  const voisin = (d) => {
-    const liste = visibles(), i = liste.indexOf(courant);
-    const suivant = liste[(i + d + liste.length) % liste.length];
-    if (!suivant || calme) return suivant && remplir(suivant);
-    fiche.classList.add("est-change");
-    setTimeout(() => { remplir(suivant); fiche.classList.remove("est-change"); }, 180);
-  };
-  if (fiche) {
-    document.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-ouvrir]");
-      if (b) { e.preventDefault(); ouvrir(b.dataset.ouvrir); }
-    });
-    q("[data-fiche-fermer]").addEventListener("click", () => fiche.close());
-    q("[data-fiche-precedent]").addEventListener("click", () => voisin(-1));
-    q("[data-fiche-suivant]").addEventListener("click", () => voisin(1));
-    fiche.addEventListener("click", (e) => { if (e.target === fiche) fiche.close(); });
-    fiche.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") voisin(1);
-      if (e.key === "ArrowLeft") voisin(-1);
-    });
-    fiche.addEventListener("close", () => {
-      q("[data-fiche-video]").pause();
-      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
-    });
-    const depart = location.hash.match(/^#talent-([a-z-]+)$/);
-    if (depart) ouvrir(depart[1]);
-  }
+  // v6 : chaque talent a sa page. Les anciens liens « #talent-x » y mènent.
+  const ancien = location.hash.match(/^#talent-([a-z-]+)$/);
+  if (ancien && document.getElementById("talent-" + ancien[1])) location.replace("/talents/" + ancien[1] + "/");
 
   // Recherche ⌘K
   const palette = document.querySelector("[data-palette]");
@@ -359,10 +265,10 @@
       if (!li) return;
       palette.close();
       const c = li.dataset.cible;
-      if (c.startsWith("talent:")) ouvrir(c.slice(7));
-      else document.querySelector(c)?.scrollIntoView({ behavior: calme ? "auto" : "smooth" });
+      if (c.startsWith("#") && document.querySelector(c)) document.querySelector(c).scrollIntoView({ behavior: calme ? "auto" : "smooth" });
+      else location.href = c.startsWith("#") ? "/" + c : c;
     };
-    const montrer = () => { if (fiche && fiche.open) fiche.close(); champ.value = ""; filtrer(); palette.showModal(); champ.focus(); };
+    const montrer = () => { champ.value = ""; filtrer(); palette.showModal(); champ.focus(); };
     document.querySelectorAll("[data-palette-ouvrir]").forEach((b) => b.addEventListener("click", montrer));
     document.addEventListener("keydown", (e) => {
       const tape = /input|textarea|select/i.test(document.activeElement?.tagName || "");
@@ -381,5 +287,126 @@
     });
     palette.addEventListener("click", (e) => { if (e.target === palette) palette.close(); });
     palette.querySelector("[data-palette-lien]")?.addEventListener("click", () => palette.close());
+  }
+
+  // ===== v6 =====
+
+  // Accueil : les moments forts, l'un après l'autre (muets ; le son se demande)
+  const moments = document.querySelector("[data-moments]");
+  if (moments) {
+    const donnees = JSON.parse(moments.querySelector("[data-moments-donnees]").textContent);
+    const video = moments.querySelector("[data-moment-video]");
+    const barres = [...moments.querySelectorAll(".moment__barre")];
+    const phrase = moments.querySelector("[data-moment-phrase]");
+    const nom = moments.querySelector("[data-moment-nom]");
+    const discipline = moments.querySelector("[data-moment-discipline]");
+    const lien = moments.querySelector("[data-moment-lien]");
+    const boutonSon = moments.querySelector("[data-moment-son]");
+    const libelleSon = moments.querySelector("[data-moment-son-libelle]");
+    const legende = moments.querySelector(".moment__legende");
+    let i = 0, aLEcran = true, avecSon = false, rampe = null;
+    const guillemets = (t) => "« " + t + " »";
+    const glisser = (cible, duree) => {
+      cancelAnimationFrame(rampe);
+      const depart = video.volume, t0 = performance.now();
+      const pas = (t) => {
+        const k = Math.min(1, (t - t0) / duree);
+        video.volume = depart + (cible - depart) * (1 - Math.cos(k * Math.PI)) / 2;
+        if (k < 1) rampe = requestAnimationFrame(pas);
+      };
+      rampe = requestAnimationFrame(pas);
+    };
+    const jouer = () => { if (aLEcran && !document.hidden) video.play().catch(() => {}); };
+    const montrer = (n, anime) => {
+      i = (n + donnees.length) % donnees.length;
+      const m = donnees[i];
+      barres.forEach((b, k) => {
+        b.classList.toggle("est-passe", k < i);
+        b.classList.toggle("est-courant", k === i);
+        b.setAttribute("aria-current", k === i ? "true" : "false");
+        b.querySelector("i").style.transform = k < i ? "scaleX(1)" : "scaleX(0)";
+      });
+      const remplir = () => {
+        phrase.textContent = guillemets(m.phrase);
+        nom.textContent = m.nom;
+        discipline.textContent = m.discipline;
+        lien.href = m.lien;
+        legende.classList.remove("est-change");
+      };
+      if (anime && !calme) { legende.classList.add("est-change"); setTimeout(remplir, 220); } else remplir();
+      video.poster = m.affiche;
+      if (video.getAttribute("src") !== m.src) video.src = m.src;
+      video.currentTime = 0;
+      if (avecSon) video.volume = 1;
+      jouer();
+      const suivant = donnees[(i + 1) % donnees.length];  // le suivant se prépare pendant que celui-ci joue
+      const pre = document.createElement("link");
+      pre.rel = "preload"; pre.as = "video"; pre.href = suivant.src;
+      if (!document.head.querySelector('link[href="' + suivant.src + '"]')) document.head.appendChild(pre);
+    };
+    video.addEventListener("timeupdate", () => {
+      const k = video.duration ? video.currentTime / video.duration : 0;
+      const barre = barres[i] && barres[i].querySelector("i");
+      if (barre) barre.style.transform = "scaleX(" + k.toFixed(3) + ")";
+    });
+    video.addEventListener("ended", () => montrer(i + 1, true));
+    barres.forEach((b, k) => b.addEventListener("click", () => montrer(k, true)));
+    // Un clic sur l'image : le film en entier
+    video.addEventListener("click", () => { location.href = donnees[i].lien; });
+    video.style.cursor = "pointer";
+    boutonSon.addEventListener("click", () => {
+      avecSon = !avecSon;
+      boutonSon.setAttribute("aria-pressed", String(avecSon));
+      libelleSon.textContent = avecSon ? "Couper le son" : "Activer le son";
+      if (avecSon) { video.muted = false; video.volume = 0; glisser(1, 900); jouer(); }
+      else { glisser(0, 400); setTimeout(() => { if (!avecSon) video.muted = true; }, 420); }
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((e) => {
+        aLEcran = e[0].isIntersecting;
+        if (aLEcran) jouer(); else video.pause();
+      }, { threshold: 0.25 }).observe(moments);
+    }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) video.pause(); else jouer(); });
+    if (calme) { aLEcran = false; montrer(0, false); }  // mouvement réduit : rien ne joue seul, les barres restent
+    else montrer(0, false);
+  }
+
+  // Page d'un talent : le film se lance au clic, avec le son
+  document.querySelectorAll("[data-lecteur]").forEach((cadre) => {
+    const v = cadre.querySelector("[data-lecteur-video]");
+    const b = cadre.querySelector("[data-lecteur-lancer]");
+    b.addEventListener("click", () => {
+      v.controls = true;
+      cadre.classList.add("est-lance");
+      v.play().catch(() => {});
+    });
+    v.addEventListener("ended", () => cadre.classList.add("est-fini"));
+  });
+
+  // Partager la page d'un talent : la feuille du téléphone, sinon le lien copié
+  document.querySelectorAll("[data-partager]").forEach((b) => {
+    const libelle = b.querySelector("[data-partager-libelle]");
+    const texteBase = libelle.textContent;
+    b.addEventListener("click", async () => {
+      const url = location.href.split("#")[0];
+      if (navigator.share) {
+        try { await navigator.share({ title: b.dataset.titre, text: b.dataset.texte, url }); } catch (e) {}
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        libelle.textContent = "Lien copié";
+      } catch (e) {
+        libelle.textContent = url;
+      }
+      setTimeout(() => (libelle.textContent = texteBase), 2400);
+    });
+  });
+
+  // Logo de Noël dans le pied de page, jusqu'au 6 janvier
+  const jour = new Date(), mois = jour.getMonth() + 1, j = jour.getDate();
+  if (mois === 12 || (mois === 1 && j <= 6)) {
+    document.querySelectorAll("[data-noel]").forEach((img) => { img.src = img.dataset.noel; img.classList.add("est-noel"); });
   }
 })();

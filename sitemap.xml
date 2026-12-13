@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://reimstalent.fr/</loc></url>
-  <url><loc>https://reimstalent.fr/mentions-legales.html</loc></url>
-  <url><loc>https://reimstalent.fr/confidentialite.html</loc></url>
+  <url><loc>https://reimstalent.fr/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/oscar/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/patrick/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/yannik/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/coman/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/kirwan/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/youssef/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/abdou/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/wendy/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/daniel/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/william/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/will/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/philippe/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/dorian/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/talents/dan/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/mentions-legales.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://reimstalent.fr/confidentialite.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
